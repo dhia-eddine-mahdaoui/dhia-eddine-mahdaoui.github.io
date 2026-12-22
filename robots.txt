@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhia-eddine-mahdaoui.github.io/sitemap.xml
