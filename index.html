@@ -20,7 +20,7 @@
 <style>
 :root{
   --bg:#0a1120; --bg-2:#0e1729; --panel:#111b2f; --line:rgba(148,170,205,.12); --line-2:rgba(148,170,205,.22);
-  --text:#97a6bf; --text-2:#c5d0e2; --head:#eef3fb; --dim:#64748f;
+  --text:#b4c0d4; --text-2:#d6deeb; --head:#f2f6fc; --dim:#7f8ca6;
   --accent:#63e6d2; --accent-2:#7aa7ff; --accent-bg:rgba(99,230,210,.1);
   --ease:cubic-bezier(.22,.61,.36,1); --spring:cubic-bezier(.34,1.4,.64,1);
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -108,16 +108,24 @@ section{scroll-margin-top:80px}
 .show h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),color .25s}
 .show h3 a:hover{background-size:100% 1px;color:var(--accent)}
 .show .lede{margin:10px 0 0;color:var(--text-2);font-size:17px;font-weight:500;letter-spacing:-.01em}
-.show p{margin:12px 0 0;font-size:15.5px}
-.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:14.5px}
+.show p{margin:12px 0 0;font-size:16px;line-height:1.7}
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:15px;color:var(--text-2)}
 .ticks li{display:grid;grid-template-columns:18px 1fr;gap:8px}
 .ticks li::before{content:"";width:14px;height:14px;margin-top:5px;border-radius:4px;background:var(--accent-bg);box-shadow:inset 0 0 0 1px rgba(99,230,210,.35)}
-.install{display:flex;align-items:center;gap:10px;margin-top:20px;padding:4px 4px 4px 14px;border-radius:12px;background:#070d19;border:1px solid var(--line);font:13px var(--mono);color:var(--text-2);max-width:100%}
-.install code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.install code::before{content:"$ ";color:var(--dim)}
-.copy{flex:none;border:0;cursor:pointer;padding:8px 12px;border-radius:9px;background:rgba(148,170,205,.1);color:var(--text-2);font:500 12px Inter,sans-serif;transition:background .2s,color .2s}
-.copy:hover{background:var(--accent-bg);color:var(--accent)}
-.copy.done{background:var(--accent);color:#06201c}
+.install{margin-top:22px;max-width:100%;border-radius:14px;background:linear-gradient(180deg,#0c1527,#080e1b);border:1px solid var(--line-2);box-shadow:0 14px 34px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden;transition:border-color .25s,box-shadow .3s}
+.install:hover{border-color:rgba(99,230,210,.35);box-shadow:0 16px 40px -22px rgba(99,230,210,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.install .ih{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.install .ih span{display:inline-flex;align-items:center;gap:8px}
+.install .ih span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(99,230,210,.6)}
+.install code{display:block;padding:15px 18px 16px;font:500 15px/1.55 var(--mono);color:var(--head);overflow-wrap:anywhere}
+.install code::-webkit-scrollbar{display:none}
+.install code::before{content:"\203A  ";color:var(--accent);font-weight:700}
+.install .c{color:var(--accent-2)}.install .f{color:var(--dim)}.install .k{color:var(--accent)}
+.copy{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);cursor:pointer;padding:6px 11px;border-radius:8px;background:rgba(148,170,205,.06);color:var(--text-2);font:500 12.5px Inter,sans-serif;letter-spacing:0;text-transform:none;transition:background .2s,color .2s,border-color .2s}
+.copy svg{width:13px;height:13px}
+.copy b{font-weight:500}
+.copy:hover{background:var(--accent-bg);color:var(--accent);border-color:rgba(99,230,210,.4)}
+.copy.done{background:var(--accent);border-color:var(--accent);color:#06201c}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:16px 0 0}
 .tags li{font-size:12px;font-weight:500;line-height:1;padding:7px 11px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 .where-get{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13.5px;font-weight:500}
@@ -256,7 +264,7 @@ section{scroll-margin-top:80px}
       <p class="lede">Your AI assistant, designing natively inside Figma Desktop.</p>
       <p>A Figma plugin paired with a local service. The assistant reads the file you have open and creates real, editable layers: frames, shapes, text and Auto Layout components.</p>
       <ul class="ticks"><li>11 tools: outline, find, inspect, text, tokens, library, edit, assets and export</li><li>No Figma API key, no hosted relay, pairing you approve</li></ul>
-      <div class="install"><code>npx -y figma-agent-bridge-mcp</code><button class="copy" type="button">Copy</button></div>
+      <div class="install"><div class="ih"><span>npm</span><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><b>Copy</b></button></div><code><span class="c">npx</span> <span class="f">-y</span> <span class="k">figma-agent-bridge-mcp</span></code></div>
       <div class="where-get"><a href="https://www.npmjs.com/package/figma-agent-bridge-mcp">npm <span>↗</span></a><a href="https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/releases/latest">Claude Desktop bundle <span>↗</span></a><a href="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/figma-agent-bridge">Glama <span>↗</span></a></div>
     </div>
   </article>
@@ -269,7 +277,7 @@ section{scroll-margin-top:80px}
       <p class="lede">Check every figure in a financial report against its source.</p>
       <p>Drop in a report or a scanned receipt. Folio finds every figure, links it to the exact page and line, checks the arithmetic, and flags numbers that disagree across pages.</p>
       <ul class="ticks"><li>OCR, period and scale detection, page-level citations</li><li>Excel export that keeps formulas and review decisions</li></ul>
-      <div class="install"><code>npx -y folio-review-mcp</code><button class="copy" type="button">Copy</button></div>
+      <div class="install"><div class="ih"><span>npm</span><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><b>Copy</b></button></div><code><span class="c">npx</span> <span class="f">-y</span> <span class="k">folio-review-mcp</span></code></div>
       <div class="where-get"><a href="https://github.com/dhia-eddine-mahdaoui/folio-review/releases/latest">Windows &amp; Linux app <span>↗</span></a><a href="https://www.npmjs.com/package/folio-review-mcp">npm <span>↗</span></a></div>
     </div>
   </article>
@@ -282,7 +290,7 @@ section{scroll-margin-top:80px}
       <p class="lede">One website, on every device, side by side.</p>
       <p>Every preview tells the site it really is that iPhone, Pixel or laptop. Tap, type and scroll once and every device follows, then take full-page screenshots.</p>
       <ul class="ticks"><li>Native builds for Windows, macOS and Linux</li><li>Built-in MCP server: Claude can test a site on four devices at once</li></ul>
-      <div class="install"><code>brew install --cask dhia-eddine-mahdaoui/tap/devicedeck</code><button class="copy" type="button">Copy</button></div>
+      <div class="install"><div class="ih"><span>Homebrew</span><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><b>Copy</b></button></div><code><span class="c">brew</span> <span class="f">install</span> <span class="f">--cask</span> <span class="k">dhia-eddine-mahdaoui/tap/devicedeck</span></code></div>
       <div class="where-get"><a href="https://github.com/dhia-eddine-mahdaoui/devicedeck/releases/latest">Windows, macOS &amp; Linux <span>↗</span></a></div>
     </div>
   </article>
@@ -294,7 +302,7 @@ section{scroll-margin-top:80px}
       <h3><a href="https://github.com/dhia-eddine-mahdaoui/clipwright">Clipwright</a></h3>
       <p class="lede">Long videos in, vertical Shorts, TikToks and Reels out.</p>
       <p>Finds the strongest moments in a stream or recording, lays out the facecam, and burns in word-by-word captions. Runs locally and free, and Claude can drive the whole cut.</p>
-      <div class="install"><code>pip install clipwright-studio</code><button class="copy" type="button">Copy</button></div>
+      <div class="install"><div class="ih"><span>PyPI</span><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><b>Copy</b></button></div><code><span class="c">pip</span> <span class="f">install</span> <span class="k">clipwright-studio</span></code></div>
       <div class="where-get"><a href="https://pypi.org/project/clipwright-studio/">PyPI <span>↗</span></a><a href="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/clipwright">Glama <span>↗</span></a></div>
     </div>
   </article>
@@ -453,7 +461,7 @@ document.querySelectorAll('video').forEach(v=>vio.observe(v));
 document.querySelectorAll('.frame,.card').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}));
 
 // copy install commands
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1600)})}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const l=b.querySelector('b'),t=b.closest('.install').querySelector('code').textContent,ok=()=>{l.textContent='Copied';b.classList.add('done');setTimeout(()=>{l.textContent='Copy';b.classList.remove('done')},1600)},fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};(navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb())}));
 </script>
 </body>
 </html>
