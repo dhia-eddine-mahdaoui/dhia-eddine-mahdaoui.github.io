@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhia Eddine Mahdaoui · Full-stack software engineer, applied AI</title>
+<meta name="description" content="Dhia Eddine Mahdaoui builds multilingual publishing platforms, AI search and open-source tools that connect AI assistants to real software.">
+<meta property="og:title" content="Dhia Eddine Mahdaoui · Full-stack software engineer, applied AI">
+<meta property="og:description" content="Multilingual publishing platforms, applied AI and open-source MCP tools.">
+<meta property="og:image" content="https://dhia-eddine-mahdaoui.github.io/media/figma.jpg">
+<meta property="og:url" content="https://dhia-eddine-mahdaoui.github.io/">
+<link rel="canonical" href="https://dhia-eddine-mahdaoui.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a1120'/><text x='16' y='21' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='%2363e6d2'>DM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1120; --bg-2:#0e1729; --panel:#111b2f; --line:rgba(148,170,205,.12); --line-2:rgba(148,170,205,.22);
+  --text:#97a6bf; --text-2:#c5d0e2; --head:#eef3fb; --dim:#64748f;
+  --accent:#63e6d2; --accent-2:#7aa7ff; --accent-bg:rgba(99,230,210,.1);
+  --ease:cubic-bezier(.22,.61,.36,1); --spring:cubic-bezier(.34,1.4,.64,1);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;color:var(--text);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(99,230,210,.28);color:var(--head)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+img,video{display:block;max-width:100%}
+.ar{font-family:"IBM Plex Sans Arabic",sans-serif}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--accent);color:var(--bg);padding:8px 14px;border-radius:8px;font-weight:600}
+
+/* atmosphere */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(148,170,205,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.orb.a{width:560px;height:560px;left:-140px;top:-220px;background:radial-gradient(circle,rgba(99,230,210,.35),transparent 70%)}
+.orb.b{width:640px;height:640px;right:-220px;top:-120px;background:radial-gradient(circle,rgba(122,167,255,.3),transparent 70%)}
+@media (prefers-reduced-motion:no-preference){.orb.a{animation:drift 18s ease-in-out infinite alternate}.orb.b{animation:drift 22s ease-in-out infinite alternate-reverse}
+  @keyframes drift{to{transform:translate(60px,40px) scale(1.08)}}}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.bar.scrolled{background:rgba(10,17,32,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.mark{color:var(--head);font-weight:600;font-size:15px;letter-spacing:-.015em;transition:color .2s}
+.mark:hover{color:var(--accent)}
+.tabs{position:relative;display:flex;gap:28px}
+.tabs a{padding:8px 0;font-size:14px;font-weight:500;color:var(--text);transition:color .25s}
+.tabs a:hover,.tabs a.on{color:var(--head)}
+.pill{position:absolute;bottom:0;height:1.5px;background:var(--accent);transition:left .45s var(--ease),width .45s var(--ease),opacity .3s;opacity:0}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.eyebrow{display:block;font-size:15px;color:var(--text)}
+.eyebrow b{color:var(--text-2);font-weight:500}
+h1{margin:26px 0 0;color:var(--head);font-size:clamp(46px,8.2vw,104px);line-height:.95;font-weight:800;letter-spacing:-.045em}
+h1 .grad{background:linear-gradient(100deg,var(--head) 10%,var(--accent) 55%,var(--accent-2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:22px 0 0;font-size:clamp(19px,2.2vw,24px);color:var(--text-2);font-weight:500;letter-spacing:-.015em}
+.role em{font-style:normal;color:var(--accent)}
+.intro{max-width:44rem;margin:18px 0 0;font-size:17.5px;line-height:1.7}
+.intro b{color:var(--head);font-weight:600}
+
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:12px;border:1px solid var(--line-2);background:rgba(17,27,47,.65);color:var(--text-2);font-size:14px;font-weight:500;transition:transform .3s var(--spring),border-color .25s,background .25s,color .25s,box-shadow .3s}
+.chip svg{width:17px;height:17px;flex:none}
+.chip:hover{transform:translateY(-3px);border-color:rgba(99,230,210,.45);color:var(--head);box-shadow:0 10px 30px -12px rgba(99,230,210,.35)}
+.chip.primary{background:var(--accent);color:#06201c;border-color:transparent;font-weight:600}
+.chip.primary:hover{color:#06201c;box-shadow:0 12px 34px -10px rgba(99,230,210,.6)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-size:14px;color:var(--dim)}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{width:15px;height:15px;color:var(--text)}
+.facts b{color:var(--text-2);font-weight:500}
+
+/* section heads */
+section{scroll-margin-top:80px}
+.sec{padding:72px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.kicker{font:500 12.5px var(--mono);color:var(--accent);letter-spacing:.04em}
+.head h2{margin:8px 0 0;color:var(--head);font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.035em}
+.head p{margin:0;max-width:30rem;font-size:15px}
+
+/* showcases */
+.show{display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:center;padding:40px 0}
+.show+.show{border-top:1px solid var(--line)}
+.show.flip{grid-template-columns:1fr 1.55fr}
+.show>*{min-width:0}
+.show.flip .frame{order:2}
+.frame{position:relative;border-radius:16px;padding:8px;background:linear-gradient(160deg,rgba(148,170,205,.16),rgba(148,170,205,.04));border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.frame::after{content:"";position:absolute;inset:-1px;border-radius:16px;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(99,230,210,.22),transparent 60%);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px}
+.frame:hover{transform:translateY(-4px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(99,230,210,.12)}
+.frame:hover::after{opacity:1}
+.frame video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#050a14}
+.frame .full{position:absolute;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(6,12,24,.78);backdrop-filter:blur(8px);border:1px solid var(--line-2);color:var(--head);font-size:12.5px;font-weight:500;opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.frame:hover .full,.frame:focus-within .full{opacity:1;transform:none}
+.frame .full:hover{border-color:var(--accent);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--dim)}
+.badge i{width:8px;height:8px;border-radius:2px;background:var(--accent);font-style:normal;transform:rotate(45deg)}
+.show h3{margin:10px 0 0;color:var(--head);font-size:clamp(26px,2.8vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.show h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),color .25s}
+.show h3 a:hover{background-size:100% 1px;color:var(--accent)}
+.show .lede{margin:10px 0 0;color:var(--text-2);font-size:17px;font-weight:500;letter-spacing:-.01em}
+.show p{margin:12px 0 0;font-size:15.5px}
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:14.5px}
+.ticks li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.ticks li::before{content:"";width:14px;height:14px;margin-top:5px;border-radius:4px;background:var(--accent-bg);box-shadow:inset 0 0 0 1px rgba(99,230,210,.35)}
+.install{display:flex;align-items:center;gap:10px;margin-top:20px;padding:4px 4px 4px 14px;border-radius:12px;background:#070d19;border:1px solid var(--line);font:13px var(--mono);color:var(--text-2);max-width:100%}
+.install code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.install code::before{content:"$ ";color:var(--dim)}
+.copy{flex:none;border:0;cursor:pointer;padding:8px 12px;border-radius:9px;background:rgba(148,170,205,.1);color:var(--text-2);font:500 12px Inter,sans-serif;transition:background .2s,color .2s}
+.copy:hover{background:var(--accent-bg);color:var(--accent)}
+.copy.done{background:var(--accent);color:#06201c}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:16px 0 0}
+.tags li{font-size:12px;font-weight:500;line-height:1;padding:7px 11px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
+.where-get{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13.5px;font-weight:500}
+.where-get a{color:var(--text-2);display:inline-flex;gap:5px;transition:color .2s}
+.where-get a span{transition:transform .25s var(--ease)}
+.where-get a:hover{color:var(--accent)}.where-get a:hover span{transform:translate(2px,-2px)}
+
+/* cards (client work, more) */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;padding:24px;border-radius:16px;background:linear-gradient(180deg,rgba(17,27,47,.75),rgba(14,23,41,.55));border:1px solid var(--line);overflow:hidden;transition:transform .45s var(--ease),border-color .3s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(99,230,210,.09),transparent 55%)}
+.card:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.card:hover::before{opacity:1}
+.card.span2{grid-column:span 2}
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.state{display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--mono);color:var(--dim)}
+.state.live{color:var(--accent)}
+.state.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.card h3{margin:14px 0 2px;color:var(--head);font-size:19px;font-weight:600;letter-spacing:-.02em}
+.card h3 .ar{color:var(--dim);font-size:16px;font-weight:500;margin-left:6px}
+.card .what{margin:0;font-size:13.5px;color:var(--dim)}
+.card p{margin:12px 0 0;font-size:14.5px;line-height:1.6}
+.card .tags{margin-top:16px}
+
+/* experience */
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--line) 40%,transparent)}
+.timeline li{position:relative;padding:0 0 28px 34px}
+.timeline li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--line-2)}
+.timeline li.now::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
+.timeline .when{font:500 12px var(--mono);color:var(--dim)}
+.timeline h3{margin:4px 0 0;color:var(--head);font-size:17px;font-weight:600;letter-spacing:-.015em}
+.timeline h3 span{color:var(--text);font-weight:400}
+.timeline p{margin:6px 0 0;font-size:14.5px}
+.sub-h{font:500 12.5px var(--mono);color:var(--accent);letter-spacing:.04em;margin:0 0 18px}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.lang{display:inline-flex;align-items:baseline;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(17,27,47,.55);color:var(--head);font-weight:500;font-size:14.5px}
+.lang small{color:var(--dim);font-size:12px;font-weight:400}
+.skills{display:grid;gap:14px;margin-top:34px}
+.skills div{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;font-size:14px;padding-top:14px;border-top:1px solid var(--line)}
+.skills b{color:var(--text-2);font-weight:500}
+
+/* contributions */
+.mrs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mr{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(17,27,47,.5);transition:border-color .3s,transform .4s var(--ease),background .3s}
+.mr:hover{border-color:rgba(99,230,210,.35);transform:translateY(-2px);background:rgba(17,27,47,.8)}
+.mr .st{flex:none;margin-top:2px;padding:4px 9px;border-radius:999px;font:500 11px var(--mono);background:rgba(148,170,205,.1);color:var(--text-2)}
+.mr .st.merged{background:var(--accent-bg);color:var(--accent)}
+.mr b{display:block;color:var(--head);font:500 13.5px var(--mono)}
+.mr span{font-size:14px}
+
+/* footer */
+.end{margin-top:40px;padding:72px 0 40px;border-top:1px solid var(--line);position:relative}
+.end h2{margin:0;color:var(--head);font-size:clamp(36px,5vw,60px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.end h2 span{color:var(--accent)}
+.end p{max-width:34rem;margin:16px 0 0;font-size:16.5px}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:56px;font-size:13px;color:var(--dim)}
+
+/* reveal */
+@media (prefers-reduced-motion:no-preference){
+  .hero>*{animation:up .9s var(--ease) both}
+  .hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.14s}.hero>*:nth-child(4){animation-delay:.22s}.hero>*:nth-child(5){animation-delay:.3s}.hero>*:nth-child(6){animation-delay:.38s}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+}
+
+@media (max-width:980px){
+  .tabs{display:none}
+    .show,.show.flip{grid-template-columns:1fr;gap:24px}
+  .show.flip .frame{order:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .xp,.mrs{grid-template-columns:1fr}
+  .head{flex-direction:column;align-items:flex-start}
+  .frame .full{opacity:1;transform:none}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  .hero{padding:56px 0 48px}
+  .grid{grid-template-columns:1fr}.card.span2{grid-column:auto}
+  .chip{padding:9px 13px;font-size:13.5px}
+  .skills div{grid-template-columns:1fr;gap:2px}
+  .sec{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Dhia Eddine Mahdaoui</a>
+    <nav class="tabs" aria-label="Sections">
+      <span class="pill" aria-hidden="true"></span>
+      <a href="#built">Built &amp; shipped</a>
+      <a href="#work">Client work</a>
+      <a href="#experience">Experience</a>
+      <a href="#open-source">Contributions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap hero" id="top">
+  <p class="eyebrow" style="margin:0">AI &amp; software engineer at <b>Drupart</b> · co-founder of <b>Peak-Click</b></p>
+  <h1>Dhia Eddine<br><span class="grad">Mahdaoui</span></h1>
+  <p class="role">Full-stack software engineer · <em>applied AI</em></p>
+  <p class="intro">I build multilingual publishing platforms for <b>news, health and education</b> clients in Arabic, Turkish and English, and the AI features that run on them. In my own time I ship desktop apps and <b>MCP servers</b> that let assistants like Claude work with Figma, PDFs, emails and browsers.</p>
+  <div class="contact" aria-label="Contact and profiles">
+    <a class="chip primary" href="mailto:mahdaoui592@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>mahdaoui592@gmail.com</a>
+    <a class="chip" href="https://wa.me/905019554135"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36A9.4 9.4 0 0 1 2.6 12.05C2.6 6.84 6.84 2.6 12.06 2.6c2.52 0 4.89.99 6.67 2.77a9.36 9.36 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.44 9.45M20.1 4.01A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.75 1.47c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>WhatsApp</a>
+    <a class="chip" href="https://www.linkedin.com/in/dhia-mahdaoui/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+    <a class="chip" href="https://github.com/dhia-eddine-mahdaoui"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    <a class="chip" href="https://pypi.org/project/clipwright-studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6.5v9L12 20l8-4.5v-9z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v9"/></svg>PyPI</a>
+    <a class="chip" href="https://www.npmjs.com/~dhia.mahdaoui"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 7.33v8h6.67v1.34H12v-1.34h12v-8H0zm6.67 6.67H5.33v-4H4v4H1.33V8.67h5.34V14zm4 0v1.33H8V8.67h5.33V14h-2.66zm12 0h-1.34v-4H20v4h-1.33v-4h-1.34v4h-2.66V8.67h8V14zm-12-4H12v2.67h-1.33V10z"/></svg>npm</a>
+    <a class="chip" href="https://www.drupal.org/u/dhia-eddine-mahdaoui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5c.6 2.4 2.2 3.6 3.9 4.8 2.2 1.6 4.1 3.5 4.1 6.6A8 8 0 0 1 4 13.9c0-3.1 1.9-5 4.1-6.6 1.7-1.2 3.3-2.4 3.9-4.8z"/><path d="M8.5 16.2c1.6 1.3 5.4 1.3 7 0"/></svg>Drupal.org</a>
+  </div>
+  <div class="facts">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Kocaeli, Türkiye</b></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b><span class="ar" lang="ar">عربي</span> · Français · English · Türkçe · 日本語</b></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><b>BSc Software Engineering, High Honors</b></span>
+  </div>
+</section>
+
+<section class="wrap sec" id="built">
+  <div class="head rv"><div><div class="kicker">// built &amp; shipped</div><h2>Tools I designed, built and released</h2></div><p>Each one is open source, installable today, and has an MCP server so an AI assistant can use it.</p></div>
+
+  <article class="show rv">
+    <div class="frame"><video src="media/figma.mp4" poster="media/figma.jpg" muted loop playsinline preload="none" aria-label="Figma Agent Bridge demo: an assistant draws a frame, a triangle, text and an Auto Layout button in Figma Desktop, then exports a PNG"></video><a class="full" href="https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge#readme">See it on GitHub ↗</a></div>
+    <div>
+      <span class="badge"><i></i>Figma plugin · Node · MCP</span>
+      <h3><a href="https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge">Figma Agent Bridge</a></h3>
+      <p class="lede">Your AI assistant, designing natively inside Figma Desktop.</p>
+      <p>A Figma plugin paired with a local service. The assistant reads the file you have open and creates real, editable layers: frames, shapes, text and Auto Layout components.</p>
+      <ul class="ticks"><li>11 tools: outline, find, inspect, text, tokens, library, edit, assets and export</li><li>No Figma API key, no hosted relay, pairing you approve</li></ul>
+      <div class="install"><code>npx -y figma-agent-bridge-mcp</code><button class="copy" type="button">Copy</button></div>
+      <div class="where-get"><a href="https://www.npmjs.com/package/figma-agent-bridge-mcp">npm <span>↗</span></a><a href="https://github.com/dhia-eddine-mahdaoui/figma-agent-bridge/releases/latest">Claude Desktop bundle <span>↗</span></a><a href="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/figma-agent-bridge">Glama <span>↗</span></a></div>
+    </div>
+  </article>
+
+  <article class="show flip rv">
+    <div class="frame"><video src="media/folio.mp4" poster="media/folio.jpg" muted loop playsinline preload="none" aria-label="Folio demo: a report is imported, every figure is highlighted on the original page and checked"></video><a class="full" href="https://github.com/dhia-eddine-mahdaoui/folio-review/blob/main/docs/folio-demo.mp4">Full demo with sound ↗</a></div>
+    <div>
+      <span class="badge"><i></i>Desktop · TypeScript · MCP · REST</span>
+      <h3><a href="https://github.com/dhia-eddine-mahdaoui/folio-review">Folio</a></h3>
+      <p class="lede">Check every figure in a financial report against its source.</p>
+      <p>Drop in a report or a scanned receipt. Folio finds every figure, links it to the exact page and line, checks the arithmetic, and flags numbers that disagree across pages.</p>
+      <ul class="ticks"><li>OCR, period and scale detection, page-level citations</li><li>Excel export that keeps formulas and review decisions</li></ul>
+      <div class="install"><code>npx -y folio-review-mcp</code><button class="copy" type="button">Copy</button></div>
+      <div class="where-get"><a href="https://github.com/dhia-eddine-mahdaoui/folio-review/releases/latest">Windows &amp; Linux app <span>↗</span></a><a href="https://www.npmjs.com/package/folio-review-mcp">npm <span>↗</span></a></div>
+    </div>
+  </article>
+
+  <article class="show rv">
+    <div class="frame"><video src="media/devicedeck.mp4" poster="media/devicedeck.jpg" muted loop playsinline preload="none" aria-label="DeviceDeck demo: one website on several phones, tablets and computers side by side"></video><a class="full" href="https://github.com/dhia-eddine-mahdaoui/devicedeck/blob/main/docs/DeviceDeck-demo.mp4">Full demo with sound ↗</a></div>
+    <div>
+      <span class="badge"><i></i>Tauri · Rust · MCP</span>
+      <h3><a href="https://github.com/dhia-eddine-mahdaoui/devicedeck">DeviceDeck</a></h3>
+      <p class="lede">One website, on every device, side by side.</p>
+      <p>Every preview tells the site it really is that iPhone, Pixel or laptop. Tap, type and scroll once and every device follows, then take full-page screenshots.</p>
+      <ul class="ticks"><li>Native builds for Windows, macOS and Linux</li><li>Built-in MCP server: Claude can test a site on four devices at once</li></ul>
+      <div class="install"><code>brew install --cask dhia-eddine-mahdaoui/tap/devicedeck</code><button class="copy" type="button">Copy</button></div>
+      <div class="where-get"><a href="https://github.com/dhia-eddine-mahdaoui/devicedeck/releases/latest">Windows, macOS &amp; Linux <span>↗</span></a></div>
+    </div>
+  </article>
+
+  <article class="show flip rv">
+    <div class="frame"><video src="media/clipwright.mp4" poster="media/clipwright.jpg" muted loop playsinline preload="none" aria-label="Clipwright demo: Claude cuts a vertical clip from a long video"></video><a class="full" href="https://github.com/dhia-eddine-mahdaoui/clipwright#readme">See it on GitHub ↗</a></div>
+    <div>
+      <span class="badge"><i></i>Python · FFmpeg · MCP</span>
+      <h3><a href="https://github.com/dhia-eddine-mahdaoui/clipwright">Clipwright</a></h3>
+      <p class="lede">Long videos in, vertical Shorts, TikToks and Reels out.</p>
+      <p>Finds the strongest moments in a stream or recording, lays out the facecam, and burns in word-by-word captions. Runs locally and free, and Claude can drive the whole cut.</p>
+      <div class="install"><code>pip install clipwright-studio</code><button class="copy" type="button">Copy</button></div>
+      <div class="where-get"><a href="https://pypi.org/project/clipwright-studio/">PyPI <span>↗</span></a><a href="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/clipwright">Glama <span>↗</span></a></div>
+    </div>
+  </article>
+
+  <article class="show rv">
+    <div class="frame"><video src="media/maildeck.mp4" poster="media/maildeck.jpg" muted loop playsinline preload="none" aria-label="MailDeck demo: a contrast bug traced to line 9 of an email and fixed through Claude Code"></video><a class="full" href="https://github.com/dhia-eddine-mahdaoui/MailDeck/blob/main/docs/media/maildeck.mp4">Full demo with sound ↗</a></div>
+    <div>
+      <span class="badge"><i></i>Rust · Windows · MCP</span>
+      <h3><a href="https://github.com/dhia-eddine-mahdaoui/MailDeck">MailDeck</a></h3>
+      <p class="lede">Newsletter QA before you hit send.</p>
+      <p>Compares Gmail and Outlook previews, traces each rendering problem to the exact line of HTML, and reruns the checks on the fixed copy.</p>
+      <div class="where-get"><a href="https://github.com/dhia-eddine-mahdaoui/MailDeck/releases/latest">Download for Windows <span>↗</span></a></div>
+    </div>
+  </article>
+
+  <article class="show flip rv">
+    <div class="frame"><video src="media/canvasdeck.mp4" poster="media/canvasdeck.jpg" muted loop playsinline preload="none" aria-label="CanvasDeck demo: a readiness check lists the components Drupal Canvas will hide and why"></video><a class="full" href="https://github.com/dhia-eddine-mahdaoui/CanvasDeck/blob/main/docs/media/canvasdeck.mp4">Full demo with sound ↗</a></div>
+    <div>
+      <span class="badge"><i></i>Drupal · Desktop · CLI</span>
+      <h3><a href="https://github.com/dhia-eddine-mahdaoui/CanvasDeck">CanvasDeck</a></h3>
+      <p class="lede">Find out why Drupal Canvas hides your components.</p>
+      <p>Checks a theme, explains every component Canvas will reject, previews each state, and fixes them in a draft. The same check runs in CI from the command line.</p>
+      <div class="where-get"><a href="https://github.com/dhia-eddine-mahdaoui/CanvasDeck#quick-start">Quick start <span>↗</span></a></div>
+    </div>
+  </article>
+
+  <div class="grid rv" style="margin-top:40px">
+    <a class="card" href="https://github.com/dhia-eddine-mahdaoui/internal-context-mcp"><div class="top"><span class="state">MCP server · npm</span><span>↗</span></div><h3>internal-context-mcp</h3><p>Offline, permission-aware answers from your docs, tickets and chat, each with its source, age and conflicts.</p></a>
+    <a class="card" href="https://github.com/dhia-eddine-mahdaoui/shortlist"><div class="top"><span class="state">Desktop app</span><span>↗</span></div><h3>Shortlist</h3><p>A job-search CRM with a Chrome extension that imports vacancies and an assistant that scores them.</p></a>
+    <div class="card"><div class="top"><span class="state">Product</span></div><h3>LubriFinder</h3><p>Matches vehicles to compatible lubricants: nine merged vehicle sources, a review queue for uncertain matches, a FastAPI service and an embeddable finder.</p></div>
+    <div class="card"><div class="top"><span class="state">Client product</span></div><h3>Member &amp; partner portal</h3><p>Casework and invoicing for an anti-counterfeiting network, with organisation-level access, versioned imports and multi-currency reconciliation.</p></div>
+    <div class="card"><div class="top"><span class="state">Product</span></div><h3>Vitrin Studio</h3><p>A visual site builder that exports editable Astro projects and checks links and assets before handover.</p></div>
+    <div class="card"><div class="top"><span class="state live">In use · Peak-Click</span></div><h3>EZ Order</h3><p>Café ordering and loyalty with digital reward cards, running at two cafés.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="work">
+  <div class="head rv"><div><div class="kicker">// client work at Drupart</div><h2>Platforms people read every day</h2></div><p>From the first requirements meeting to go-live, then on call for production incidents.</p></div>
+  <div class="grid">
+    <div class="card span2 rv"><div class="top"><span class="state live">Live</span><span class="state">Health · Arabic</span></div>
+      <h3>Sehatok <span class="ar" lang="ar">صحتك</span></h3><p class="what">Arabic health and medical publishing</p>
+      <p>Rebuilt and relaunched the whole platform: a server-rendered Angular front end on Drupal behind a Laravel API gateway, APIs for specialist directories and consultations, and role-based medical review. Migrated the legacy database and media library without breaking a single old URL.</p>
+      <ul class="tags"><li>Angular SSR</li><li>Drupal</li><li>Laravel</li><li>Migration</li><li>Nginx</li></ul></div>
+    <div class="card rv"><div class="top"><span class="state live">Live</span><span class="state">Podcasts · AR/EN</span></div>
+      <h3>Doha Institute</h3><p class="what">Bilingual podcast platform</p>
+      <p>Designed and launched on Drupal 11: catalogue, player, listener accounts, Solr search with Arabic normalisation, Omny Studio sync and AI episode summaries.</p>
+      <ul class="tags"><li>Drupal 11</li><li>Solr</li><li>Omny</li></ul></div>
+    <div class="card rv"><div class="top"><span class="state live">Live</span><span class="state">Sports · Arabic</span></div>
+      <h3>WinWin</h3><p class="what">Sports publishing and live coverage</p>
+      <p>Rebuilt the newsroom platform with REST APIs tying live coverage to fixtures, standings, teams and players from a sports-data feed.</p>
+      <ul class="tags"><li>REST</li><li>Data feeds</li></ul></div>
+    <div class="card span2 rv"><div class="top"><span class="state live">Live</span><span class="state">News · Turkish</span></div>
+      <h3>soL Haber</h3><p class="what">Subscriptions and AI-assisted editing for a newspaper</p>
+      <p>Built the subscription platform on iyzico with recurring billing, failed-payment recovery and reconciliation, all under automated tests. Integrated Claude into Drupal to review drafts against the paper's editorial guidelines, with editors approving each change and every revision recorded.</p>
+      <ul class="tags"><li>iyzico</li><li>Claude API</li><li>Drupal</li><li>Newsletters</li></ul></div>
+    <div class="card rv"><div class="top"><span class="state">AI · RAG</span></div>
+      <h3>EDUport</h3><p class="what">University services and AI assistant</p>
+      <p>An assistant that combines university documents with live campus data, on Chroma and local Llama and Qwen models through Ollama.</p>
+      <ul class="tags"><li>RAG</li><li>Ollama</li><li>PostgreSQL</li></ul></div>
+    <div class="card rv"><div class="top"><span class="state">AI · Arabic</span></div>
+      <h3>Manhajiyat <span class="ar" lang="ar">منهجيات</span></h3><p class="what">Education journal and archive</p>
+      <p>An Arabic AI assistant that answers from one article or the whole archive, audio editions with text-to-speech, and Mailchimp in Drupal.</p>
+      <ul class="tags"><li>AI search</li><li>TTS</li></ul></div>
+    <div class="card rv"><div class="top"><span class="state">AI search</span></div>
+      <h3>Sorchy</h3><p class="what">Search infrastructure for publishers</p>
+      <p>Publisher onboarding, the update service and the Drupal integration that reindexes on every publish, edit and delete, so cited answers stay current.</p>
+      <ul class="tags"><li>Drupal</li><li>Indexing</li></ul></div>
+    <div class="card rv"><div class="top"><span class="state live">Live</span><span class="state">Healthcare</span></div>
+      <h3>Medipol</h3><p class="what">Multilingual hospital website</p>
+      <p>Specialist directories and regional microsites, faster mobile pages, keyboard and screen-reader fixes, and regional analytics.</p>
+      <ul class="tags"><li>Performance</li><li>Accessibility</li></ul></div>
+    <div class="card rv"><div class="top"><span class="state">And more</span></div>
+      <h3>Universities, schools, payments</h3><p class="what">Sabancı University IPC, Arab International Academy, Tarsheed, TurboPOS, Pisidia Heritage Trail</p>
+      <p>Search and media archives, campus publishing in Qatar, Flutter merchant onboarding for a payments app, and a Unity app ported to Android.</p>
+      <ul class="tags"><li>Flutter</li><li>ASP.NET Core</li><li>Unity</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="experience">
+  <div class="head rv"><div><div class="kicker">// experience &amp; education</div><h2>Where I've worked</h2></div></div>
+  <div class="xp">
+    <ol class="timeline rv">
+      <li class="now"><div class="when">Sep 2024 – now · Kocaeli</div><h3>AI &amp; Software Engineer <span>· Drupart</span></h3><p>Client requirements, architecture, delivery, releases and incident response across publishing, education and healthcare.</p></li>
+      <li class="now"><div class="when">Alongside Drupart · Kocaeli</div><h3>Co-founder &amp; Web Developer <span>· Peak-Click</span></h3><p>Sites for manufacturers, retailers and cafés, including a trilingual industrial catalogue and EZ Order.</p></li>
+      <li><div class="when">Jan – Jun 2024 · Paris La Défense</div><h3>AI Software Developer Intern <span>· Symolia</span></h3><p>Python services that read CVs, match candidates to vacancies and write structured assessments.</p></li>
+      <li><div class="when">2023 · Tunisia</div><h3>Internships <span>· Dynamix Services, Tunisair</span></h3><p>ERP integration with Dynamics 365 Business Central, then infrastructure audits at Tunis-Carthage Airport.</p></li>
+      <li><div class="when">Expected 2028</div><h3>MSc Software Engineering <span>· Kocaeli Health and Technology University</span></h3></li>
+      <li><div class="when">2024</div><h3>BSc Software Engineering, High Honors <span>· University of Carthage</span></h3><p>Taught in French. Thesis on automated CV analysis and candidate matching.</p></li>
+    </ol>
+    <div class="rv">
+      <div class="sub-h">// languages</div>
+      <div class="langs">
+        <span class="lang"><span class="ar" lang="ar">العربية</span><small>Arabic</small></span>
+        <span class="lang">Français<small>French</small></span>
+        <span class="lang">English</span>
+        <span class="lang">Türkçe<small>Turkish · C1</small></span>
+        <span class="lang">日本語<small>Japanese</small></span>
+      </div>
+      <div class="skills">
+        <div><b>Back end</b><span>PHP, Drupal 10/11, Laravel, Python, FastAPI, Django, Node, ASP.NET Core</span></div>
+        <div><b>Front end</b><span>TypeScript, Angular, React, Next.js, Astro, Flutter, right-to-left layouts</span></div>
+        <div><b>Applied AI</b><span>RAG, embeddings, evals, MCP, Ollama, Chroma, LangChain, Claude, OpenAI and Gemini APIs, Whisper</span></div>
+        <div><b>Desktop</b><span>Rust, Tauri, WebView2, Chrome extensions</span></div>
+        <div><b>Production</b><span>Linux, Docker, Nginx, Cloudflare, Keycloak, OAuth and OIDC, GitHub Actions, GitLab CI, Playwright</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="open-source">
+  <div class="head rv"><div><div class="kicker">// upstream</div><h2>Contributions to Drupal</h2></div><p>When a module breaks in client work, I fix it at the source.</p></div>
+  <div class="mrs rv">
+    <a class="mr" href="https://www.drupal.org/project/reset_password_email_otp"><span class="st merged">merged</span><div><b>reset_password_email_otp</b><span>Depend on the messenger interface instead of the concrete class</span></div></a>
+    <a class="mr" href="https://www.drupal.org/project/canvas"><span class="st">review</span><div><b>canvas</b><span>Keep the Purge UI block out of component discovery</span></div></a>
+    <a class="mr" href="https://www.drupal.org/project/social_auth"><span class="st">review</span><div><b>social_auth</b><span>No TypeError when scopes or endpoints are unset</span></div></a>
+    <a class="mr" href="https://www.drupal.org/project/social_auth_twitter"><span class="st">review</span><div><b>social_auth_twitter</b><span>Two fixes, including a 500 when X rejects the user-info request</span></div></a>
+    <a class="mr" href="https://www.drupal.org/project/mathjax"><span class="st">review</span><div><b>mathjax</b><span>Skip AJAX typesetting when MathJax is unavailable</span></div></a>
+  </div>
+</section>
+
+<footer class="wrap end" id="contact">
+  <div class="kicker rv">// contact</div>
+  <h2 class="rv">Let's build something <span>people use.</span></h2>
+  <p class="rv">Email is best. WhatsApp works too, in Arabic, French, English or Turkish.</p>
+  <div class="contact rv">
+    <a class="chip primary" href="mailto:mahdaoui592@gmail.com">mahdaoui592@gmail.com</a>
+    <a class="chip" href="https://wa.me/905019554135">WhatsApp +90 501 955 41 35</a>
+    <a class="chip" href="https://www.linkedin.com/in/dhia-mahdaoui/">LinkedIn</a>
+  </div>
+  <div class="fine"><span>© 2026 Dhia Eddine Mahdaoui</span><span>Hand-written HTML and CSS · Inter &amp; JetBrains Mono · no trackers</span></div>
+</footer>
+</main>
+
+<script>
+const bar=document.getElementById('bar');
+const onScroll=()=>bar.classList.toggle('scrolled',scrollY>24);onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+// sliding pill under the active section tab
+const tabs=[...document.querySelectorAll('.tabs a')],pill=document.querySelector('.pill');
+const movePill=a=>{if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.top='auto';pill.style.width=a.offsetWidth+'px'};
+const secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=tabs[secs.indexOf(e.target)];tabs.forEach(t=>t.classList.toggle('on',t===a));movePill(a)}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>s&&sio.observe(s));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.remove('on'));movePill(null)}}),{rootMargin:'-40% 0px -55% 0px'}).observe(document.getElementById('top'));
+
+// reveal on scroll
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
+
+// play demos only while visible
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('video').forEach(v=>vio.observe(v));
+
+// cursor glow on frames and cards
+document.querySelectorAll('.frame,.card').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+// copy install commands
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1600)})}));
+</script>
+</body>
+</html>
