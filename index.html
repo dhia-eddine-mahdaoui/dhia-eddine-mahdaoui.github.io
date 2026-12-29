@@ -474,7 +474,7 @@ section{scroll-margin-top:80px}
     <a class="chip" href="https://wa.me/905019554135">WhatsApp +90 501 955 41 35</a>
     <a class="chip" href="https://www.linkedin.com/in/dhia-mahdaoui/">LinkedIn</a>
   </div>
-  <div class="fine"><span>© 2026 Dhia Eddine Mahdaoui</span><span>Hand-written HTML and CSS · Inter &amp; JetBrains Mono · no trackers</span></div>
+  <div class="fine"><span>© 2026 Dhia Eddine Mahdaoui</span><span>Hand-written HTML and CSS · Inter &amp; JetBrains Mono · cookie-free visit counter</span></div>
 </footer>
 </main>
 
@@ -505,5 +505,6 @@ document.querySelectorAll('.frame,.card').forEach(el=>el.addEventListener('point
 // copy install commands
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const l=b.querySelector('b'),t=b.closest('.install').querySelector('code').textContent,ok=()=>{l.textContent='Copied';b.classList.add('done');setTimeout(()=>{l.textContent='Copy';b.classList.remove('done')},1600)},fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};(navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb())}));
 </script>
+<script data-goatcounter="https://dhia-mahdaoui.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
